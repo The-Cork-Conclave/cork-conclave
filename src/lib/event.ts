@@ -23,7 +23,6 @@ export type ActiveEvent = {
 export type EventQuestionOption = {
   id: string;
   question_id: string;
-  label: string;
   value: string;
   sort_order: number;
 };

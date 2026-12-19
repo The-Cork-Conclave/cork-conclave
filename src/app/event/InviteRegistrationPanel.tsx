@@ -349,7 +349,7 @@ export default function InviteRegistrationPanel({ token }: { token: string }) {
                           }))
                         }
                       >
-                        {opt.label}
+                        {opt.value}
                       </button>
                     );
                   })}
@@ -382,7 +382,7 @@ export default function InviteRegistrationPanel({ token }: { token: string }) {
                           }));
                         }}
                       >
-                        {opt.label}
+                        {opt.value}
                       </button>
                     );
                   })}

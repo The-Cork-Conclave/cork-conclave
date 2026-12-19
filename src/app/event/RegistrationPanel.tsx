@@ -572,7 +572,7 @@ export default function RegistrationPanel({ amountInKobo, questions,  }: Props) 
                                               disabled={isSubmitting}
                                             />
                                             <span className="text-sm" style={{ color: "var(--muted)" }}>
-                                              {opt.label}
+                                              {opt.value}
                                             </span>
                                           </label>
                                         );
@@ -596,7 +596,7 @@ export default function RegistrationPanel({ amountInKobo, questions,  }: Props) 
                                             disabled={isSubmitting}
                                           />
                                           <span className="text-sm" style={{ color: "var(--muted)" }}>
-                                            {opt.label}
+                                            {opt.value}
                                           </span>
                                         </label>
                                       );
