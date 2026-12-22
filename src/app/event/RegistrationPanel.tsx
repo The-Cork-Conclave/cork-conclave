@@ -192,6 +192,9 @@ export default function RegistrationPanel({ amountInKobo, questions,  }: Props) 
       const a = attendees[i];
       const label = i === 0 ? "Primary attendee" : `Attendee ${i + 1}`;
       if (!a.name.trim()) return `${label}: please enter a full name.`;
+      if (a.name.trim().split(/\s+/).length < 2) {
+        return `${label}: please enter your first and last name.`;
+      }
       if (!a.email.trim() || !isValidEmail(a.email.trim())) return `${label}: please enter a valid email address.`;
       const emailKey = a.email.trim().toLowerCase();
       if (seen.has(emailKey)) return "Each attendee must have a unique email address.";
@@ -447,7 +450,7 @@ export default function RegistrationPanel({ amountInKobo, questions,  }: Props) 
                    
                     <input
                       type="text"
-                      placeholder="Full Name" 
+                      placeholder="First and last name"
                       className={inputClassName}
                       style={inputStyle}
                       value={a.name}
