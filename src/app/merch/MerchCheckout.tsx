@@ -349,6 +349,9 @@ export function MerchCheckout({ products }: Props) {
       const label = product?.name ?? `Design ${i + 1}`;
       if (!product) return `${label}: product is no longer available.`;
       if (!line.name.trim()) return `${label}: enter a name.`;
+      if (line.name.trim().split(/\s+/).length < 2) {
+        return `${label}: enter a first and last name.`;
+      }
       if (!line.phone.trim()) return `${label}: enter a phone number.`;
       if (!isValidPhoneNumber(line.phone)) return `${label}: enter a valid phone number.`;
       if (i === 0) {
