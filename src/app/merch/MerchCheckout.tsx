@@ -350,7 +350,10 @@ export function MerchCheckout({ products }: Props) {
       if (!product) return `${label}: product is no longer available.`;
       if (!line.name.trim()) return `${label}: enter a name.`;
       if (line.name.trim().split(/\s+/).length < 2) {
-        return `${label}: enter a first and last name.`;
+        if (lines.length === 1) {
+          return "Please add a last name as well.";
+        }
+        return `Please add a last name for ${label}.`;
       }
       if (!line.phone.trim()) return `${label}: enter a phone number.`;
       if (!isValidPhoneNumber(line.phone)) return `${label}: enter a valid phone number.`;
