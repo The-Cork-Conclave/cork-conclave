@@ -81,6 +81,9 @@ function userFacingRegistrationError(status: number, rawMessage: string): string
     if (lower.includes("already registered")) {
       return "One of the attendees is already registered for this event.";
     }
+    if (lower.includes("last name")) {
+      return raw.endsWith(".") ? raw : `${raw}.`;
+    }
     return raw;
   }
 
@@ -193,7 +196,10 @@ export default function RegistrationPanel({ amountInKobo, questions,  }: Props) 
       const label = i === 0 ? "Primary attendee" : `Attendee ${i + 1}`;
       if (!a.name.trim()) return `${label}: please enter a full name.`;
       if (a.name.trim().split(/\s+/).length < 2) {
-        return `${label}: please enter your first and last name.`;
+        if (attendees.length === 1) {
+          return "Please add your last name as well.";
+        }
+        return `Please add a last name for attendee ${i + 1}.`;
       }
       if (!a.email.trim() || !isValidEmail(a.email.trim())) return `${label}: please enter a valid email address.`;
       const emailKey = a.email.trim().toLowerCase();
